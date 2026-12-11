@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSJ.DEV — 나를 소개하는 웹페이지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Silkscreen&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#hero" class="logo">[KSJ.DEV]</a>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#about">[ABOUT]</a></li>
+        <li><a href="#skills">[SKILLS]</a></li>
+        <li><a href="#projects">[PROJECTS]</a></li>
+        <li><a href="#contact">[CONTACT]</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button type="button" class="toggle" id="themeToggle" aria-label="다크 모드 전환">[DARK]</button>
+        <button type="button" class="toggle hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <h1 class="hero__title" aria-label="Hello, I'm Kim.">
+        <span class="hero__line" data-text="Hello, I'm" aria-hidden="true">Hello, I'm</span>
+        <span class="hero__line hero__line--right" data-text="Kim." aria-hidden="true">Kim.</span>
+      </h1>
+      <p class="hero__sub">사용자가 헤매지 않는 화면을 만드는 프론트엔드 개발자입니다.</p>
+      <a href="#projects" class="btn">[ 프로젝트 보기 ]</a>
+
+      <div class="hero__windows">
+        <article class="window window--a">
+          <div class="window__bar"><span>LINKS</span><span aria-hidden="true">[+]</span></div>
+          <ul>
+            <li><a href="https://github.com/kimdudin" target="_blank" rel="noopener">[GITHUB]</a></li>
+            <li><a href="https://velog.io/" target="_blank" rel="noopener">[BLOG]</a></li>
+            <li><a href="mailto:rlatnwls0530@naver.com">[EMAIL]</a></li>
+          </ul>
+        </article>
+        <article class="window window--b">
+          <div class="window__bar"><span>NOW</span><span aria-hidden="true">[+]</span></div>
+          <ul>
+            <li>[LEARNING] AI 도구 학습 </li>
+            <li>[READING] 점프 투 파이썬 </li>
+            <li>[STATUS] 대전 코디세이 AI올인원 제1기</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span><b>✦</b> HTML · CSS · JAVASCRIPT · 디자인과 코드 사이를 잇습니다 </span>
+        <span><b>✦</b> HTML · CSS · JAVASCRIPT · 디자인과 코드 사이를 잇습니다 </span>
+      </div>
+    </div>
+
+    <section id="about" class="about">
+      <h2 class="section__title">About</h2>
+      <div class="about__inner reveal">
+        <img src="images/profile.svg" alt="안경을 쓴 김OO의 픽셀 아트 프로필 일러스트" class="about__img" width="280" height="280">
+        <div class="about__text">
+          <p>디지털콘텐츠전공으로 시작해 HTML 한 줄부터 차근차근 쌓아 왔습니다. 화면을 만들 때마다 "처음 보는 사람도 바로 쓸 수 있을까?"를 먼저 묻습니다.</p>
+          <p>콘텐츠를 기획하던 눈으로 코드를 보며, 디자이너와 같은 언어로 이야기하는 개발자를 꿈꿉니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2 class="section__title">Skills</h2>
+      <ul class="skills__grid">
+        <li class="skill reveal" style="--lv: 5"><p class="skill__name"><span>HTML</span><span>5/5</span></p><div class="skill__bars"></div></li>
+        <li class="skill reveal" style="--lv: 4"><p class="skill__name"><span>CSS</span><span>4/5</span></p><div class="skill__bars"></div></li>
+        <li class="skill reveal" style="--lv: 4"><p class="skill__name"><span>JavaScript</span><span>4/5</span></p><div class="skill__bars"></div></li>
+        <li class="skill reveal" style="--lv: 3"><p class="skill__name"><span>Git</span><span>3/5</span></p><div class="skill__bars"></div></li>
+        <li class="skill reveal" style="--lv: 2"><p class="skill__name"><span>React</span><span>2/5</span></p><div class="skill__bars"></div></li>
+        <li class="skill reveal" style="--lv: 2"><p class="skill__name"><span>Figma</span><span>2/5</span></p><div class="skill__bars"></div></li>
+      </ul>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="section__title">Projects</h2>
+      <div class="filters" id="filters" hidden></div>
+      <div id="projectStatus" aria-live="polite"></div>
+      <div class="project-list" id="projectList"></div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section__title">Contact</h2>
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__group">
+          <label for="name">[이름]</label>
+          <input type="text" id="name" name="name" placeholder="홍길동" autocomplete="name">
+          <p class="form__error" id="nameError"></p>
+        </div>
+        <div class="form__group">
+          <label for="email">[이메일]</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email">
+          <p class="form__error" id="emailError"></p>
+        </div>
+        <div class="form__group">
+          <label for="message">[메시지]</label>
+          <textarea id="message" name="message" rows="5" placeholder="함께 만들고 싶은 것을 적어 주세요."></textarea>
+          <p class="form__error" id="messageError"></p>
+        </div>
+        <button type="submit" class="btn">[ 메시지 보내기 ]</button>
+        <p class="form__message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> KIM.DEV</p>
+    <ul class="footer__links">
+      <li><a href="https://github.com/kimdudin" target="_blank" rel="noopener">[GITHUB]</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">[LINKEDIN]</a></li>
+      <li><a href="mailto:rlatnwls0530@naver.com">[EMAIL]</a></li>
+    </ul>
+  </footer>
+
+  <button type="button" class="btn scroll-top" id="scrollTop" aria-label="맨 위로 이동">[↑]</button>
+</body>
+</html>
