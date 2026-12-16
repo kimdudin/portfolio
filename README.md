@@ -109,25 +109,27 @@ HTML에 `onclick="..."`을 쓰지 않고 JS에서 `querySelector`로 요소를 �
 | success | 데이터 도착 | 카드 목록과 언어 필터 |
 | empty | 성공인데 저장소가 0개 | "표시할 프로젝트가 없습니다" |
 | error | 네트워크 실패, HTTP 에러 | "프로젝트를 불러올 수 없습니다"와 [다시 시도] 버튼 |
-| error(403) | 레이트 리밋 | 위 내용에 "시간당 60회 제한 초과" 안내 추가 |
+| error(기본 제한) | 403/429 + `X-RateLimit-Remaining: 0` | 위 내용에 "한도를 모두 사용했습니다. 약 N분 뒤(HH:MM)에 다시 시도" 안내 추가 (`X-RateLimit-Reset` 사용) |
+| error(보조 제한) | 응답 메시지에 `secondary rate limit` 또는 `Retry-After` | 위 내용에 "N초 후에 다시 시도" 안내 추가 (`Retry-After` 사용) |
+| error(그 외 403/429) | 위 두 경우로 확인되지 않음 | 제한 안내 없이 일반 API 오류로 표시 |
 
 ### 8. 이벤트 → 상태 변경 → DOM 업데이트 흐름
 DOM을 직접 고치지 않고 **상태(데이터)를 먼저 바꾸고**, 그 상태를 읽어 화면을 그리는 함수가 DOM을 갱신합니다. 상태가 화면의 단일 기준이라 "지금 화면이 왜 이런지" 추적하기 쉽습니다.
-
+ 
 | 기능 | 이벤트 | 상태 | 화면 갱신 |
 |---|---|---|---|
 | 다크 모드 | 토글 클릭 | `theme` | `renderTheme()`이 `data-theme`을 바꿔 CSS 변수 전환, localStorage에 저장 |
 | 프로젝트 | 페이지 로드, 재시도 클릭 | `projectState.status` | `renderProjects()`가 로딩/카드/에러/빈 상태 렌더링 |
 | 폼 | 입력, 제출 | 필드별 검증 결과 | `validateField()`가 에러 문구와 `invalid` 스타일 표시·숨김 |
 | 필터 | 언어 버튼 클릭 | `projectState.filter` | `renderProjects()`가 `filter()`로 걸러 목록 다시 렌더링 |
-
+ 
 프로젝트 기능은 모든 변경이 `setProjectState()` 한곳을 지나고, 그 안에서 `renderProjects()`가 상태만 보고 화면을 다시 그립니다. React의 `setState`와 컴포넌트 렌더링의 기초가 되는 구조입니다.
-
+ 
 ## 보너스 과제
 - 언어별 프로젝트 필터
 - Hero 글자 낙하 효과와 소개 문장 타이핑 효과(한 글자씩 등장)
-- `prefers-color-scheme`로 시스템 다크 모드 감지
+- `prefers-color-scheme`로 시스템 다크 모드 감지(사용 중 OS 테마가 바뀌면 자동 반영. 단, 직접 고른 테마가 저장돼 있으면 그 설정이 우선)
 - Formspree를 이용한 문의 폼 실제 이메일 전송
-
+ 
 ## 배포
 GitHub 저장소 Settings → Pages에서 Branch `main`, 폴더 `/ (root)`로 설정해 배포했습니다.
