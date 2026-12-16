@@ -10,7 +10,6 @@
 ## 스크린샷
 ![데스크톱 화면 스크린샷](images/screenshot.png)
 ![다크 모드 스크린샷](images/screenshot-dark.png)
-<!-- 모바일 캡처를 images/screenshot-mobile.png 로 올린 뒤 아래 줄의 주석을 풀어 주세요.
 ![모바일 화면 스크린샷](images/screenshot-mobile.png)
 -->
 
