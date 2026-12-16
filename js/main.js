@@ -10,10 +10,11 @@ const $$ = (selector, parent = document) => parent.querySelectorAll(selector);
 
 // ===== 1. 다크 모드: 클릭 → theme 상태 → 화면 =====
 const themeToggle = $('#themeToggle');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 const getInitialTheme = () => {
   const saved = localStorage.getItem('theme');
-  if (saved) return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; // 보너스: 시스템 설정 감지
+  if (saved) return saved; // 사용자가 직접 고른 설정이 가장 우선
+  return systemDark.matches ? 'dark' : 'light'; // 보너스: 시스템 설정 감지
 };
 let theme = getInitialTheme();
 
@@ -24,6 +25,12 @@ const renderTheme = () => {
 themeToggle.addEventListener('click', () => {
   theme = theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('theme', theme);
+  renderTheme();
+});
+// 사용 중 OS 테마가 바뀌면 따라가되, 직접 고른 설정(저장값)이 있으면 무시한다
+systemDark.addEventListener('change', ({ matches }) => {
+  if (localStorage.getItem('theme')) return;
+  theme = matches ? 'dark' : 'light';
   renderTheme();
 });
 renderTheme();
@@ -181,6 +188,42 @@ filters.addEventListener('click', ({ target }) => {
   if (button) setProjectState({ filter: button.dataset.lang });
 });
 
+// 403/429 응답이 어떤 제한인지 구분해 사용자용 안내 문구를 만든다.
+// - 기본 제한: X-RateLimit-Remaining이 0 → X-RateLimit-Reset(초 단위 시각)까지 대기
+// - 보조 제한: 응답 메시지에 secondary rate limit → Retry-After(초)만큼 대기
+// - 위 둘로 확인되지 않으면 빈 문자열(일반 API 오류로 표시)
+const getRateLimitMessage = async (res) => {
+  if (res.status !== 403 && res.status !== 429) return '';
+
+  const remaining = res.headers.get('X-RateLimit-Remaining');
+  const limit = res.headers.get('X-RateLimit-Limit');
+  const reset = Number(res.headers.get('X-RateLimit-Reset'));
+  const retryAfter = Number(res.headers.get('Retry-After'));
+
+  let apiMessage = '';
+  try {
+    ({ message: apiMessage = '' } = await res.json());
+  } catch {
+    // 본문이 JSON이 아니면 헤더만으로 판단한다
+  }
+
+  const isSecondary = /secondary rate limit/i.test(apiMessage) || (retryAfter > 0 && remaining !== '0');
+  if (isSecondary) {
+    return retryAfter > 0
+      ? `짧은 시간에 요청이 너무 많았습니다(보조 요청 제한). ${retryAfter}초 후에 다시 시도해 주세요.`
+      : '짧은 시간에 요청이 너무 많았습니다(보조 요청 제한). 잠시 후 다시 시도해 주세요.';
+  }
+
+  if (remaining === '0' && reset > 0) {
+    const resetDate = new Date(reset * 1000);
+    const minutes = Math.max(1, Math.ceil((resetDate - Date.now()) / 60000));
+    const time = resetDate.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    return `GitHub API 요청 한도(시간당 ${limit || 60}회)를 모두 사용했습니다. 약 ${minutes}분 뒤(${time})에 다시 시도해 주세요.`;
+  }
+
+  return '';
+};
+
 const fetchRepos = async () => {
   setProjectState({ status: 'loading' });
   try {
@@ -188,6 +231,7 @@ const fetchRepos = async () => {
     if (!res.ok) {
       const error = new Error(`HTTP ${res.status}`);
       error.status = res.status;
+      error.userMessage = await getRateLimitMessage(res);
       throw error;
     }
     const data = await res.json();
@@ -195,11 +239,7 @@ const fetchRepos = async () => {
     setProjectState({ status: 'success', repos, filter: 'All', errorMessage: '' });
   } catch (error) {
     console.error('GitHub API 오류:', error);
-    const isRateLimit = error.status === 403 || error.status === 429; // 레이트 리밋
-    setProjectState({
-      status: 'error',
-      errorMessage: isRateLimit ? 'GitHub API 요청 한도(시간당 60회)를 넘었습니다. 잠시 후 다시 시도해 주세요.' : '',
-    });
+    setProjectState({ status: 'error', errorMessage: error.userMessage || '' });
   }
 };
 fetchRepos();
