@@ -11,7 +11,6 @@
 ![데스크톱 화면 스크린샷](images/screenshot.png)
 ![다크 모드 스크린샷](images/screenshot-dark.png)
 ![모바일 화면 스크린샷](images/screenshot-mobile.png)
--->
 
 ## 사용 기술
 - HTML5: 시맨틱 태그(header, nav, main, section, article, footer)
