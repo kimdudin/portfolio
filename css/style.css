@@ -432,3 +432,76 @@ section {
   .reveal { opacity: 1; transform: none; }
   .skill__bars { transform: none; }
 }
+
+
+/* ===== 피드백 반영: 대비, 카드 태그, 입력 및 반응형 보정 ===== */
+[data-theme="dark"] .header.scrolled {
+  background: rgba(17, 17, 17, 0.96);
+  border-bottom-color: var(--c-line);
+}
+[data-theme="dark"] .window,
+[data-theme="dark"] .repo {
+  border-color: #bdbdbd;
+  box-shadow: 6px 6px 0 #454545;
+}
+[data-theme="dark"] .form input,
+[data-theme="dark"] .form textarea {
+  border-color: #777;
+}
+[data-theme="dark"] .form input:focus,
+[data-theme="dark"] .form textarea:focus {
+  border-color: var(--c-accent);
+}
+.repo__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 0.8rem 0.7rem;
+}
+.repo__tags li {
+  border: 1px solid var(--c-line);
+  padding: 0.12rem 0.45rem;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.filter:focus-visible,
+.toggle:focus-visible,
+.btn:focus-visible,
+.repo__link:focus-visible,
+.nav__menu a:focus-visible {
+  outline: 3px dashed var(--c-accent-text);
+  outline-offset: 4px;
+}
+.form input,
+.form textarea {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+}
+.form input:focus-visible,
+.form textarea:focus-visible {
+  outline: 2px solid var(--c-accent-text);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  section { padding: 3.5rem 1rem; }
+  .section__title { margin-bottom: 1.5rem; }
+  .project-list { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hero { min-height: 100svh; padding-inline: 1rem; }
+  .hero__title { font-size: clamp(2.65rem, 12vw, 5rem); }
+  .hero__windows { width: 100%; }
+  .window { max-width: 100%; }
+  .nav { padding-inline: 1rem; }
+  .nav__menu { max-height: calc(100svh - var(--header-h)); overflow-y: auto; }
+  .filters { gap: 0.45rem; }
+  .filter { min-height: 40px; padding: 0.45rem 0.7rem; }
+  .btn { min-height: 44px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repo:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}
