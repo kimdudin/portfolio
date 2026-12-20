@@ -42,11 +42,30 @@ const closeMenu = () => {
   navMenu.classList.remove('active');
   hamburger.classList.remove('active');
   hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-label', '메뉴 열기');
+};
+const openMenu = () => {
+  navMenu.classList.add('active');
+  hamburger.classList.add('active');
+  hamburger.setAttribute('aria-expanded', 'true');
+  hamburger.setAttribute('aria-label', '메뉴 닫기');
 };
 hamburger.addEventListener('click', () => {
-  const isOpen = navMenu.classList.toggle('active');
-  hamburger.classList.toggle('active');
-  hamburger.setAttribute('aria-expanded', String(isOpen));
+  if (navMenu.classList.contains('active')) closeMenu();
+  else openMenu();
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (!navMenu.classList.contains('active')) return;
+  if (navMenu.contains(event.target) || hamburger.contains(event.target)) return;
+  closeMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+    closeMenu();
+    hamburger.focus();
+  }
 });
 
 // ===== 3. 부드러운 스크롤 =====
@@ -128,10 +147,13 @@ const filters = $('#filters');
 const escapeHTML = (str = '') =>
   str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
-const repoCard = ({ name, description, language, stargazers_count, html_url, updated_at }) => `
+const repoCard = ({ name, description, language, topics = [], stargazers_count, html_url, updated_at }) => {
+  const tags = [...new Set([language, ...topics].filter(Boolean))].slice(0, 8);
+  return `
   <article class="repo reveal">
     <div class="repo__bar"><span>${escapeHTML(name)}</span><span aria-hidden="true">[+]</span></div>
     <p class="repo__desc">${escapeHTML(description || '아직 설명이 없는 저장소입니다.')}</p>
+    ${tags.length ? `<ul class="repo__tags" aria-label="사용 기술 및 주제">${tags.map((tag) => `<li>${escapeHTML(tag)}</li>`).join('')}</ul>` : ''}
     <ul class="repo__meta">
       <li>[${escapeHTML(language || 'ETC')}]</li>
       <li>[★ ${stargazers_count}]</li>
@@ -139,6 +161,7 @@ const repoCard = ({ name, description, language, stargazers_count, html_url, upd
     </ul>
     <a class="repo__link" href="${escapeHTML(html_url)}" target="_blank" rel="noopener">[저장소 열기]</a>
   </article>`;
+};
 
 const renderFilters = (repos, active) => {
   const languages = ['All', ...new Set(repos.map(({ language }) => language).filter(Boolean))];
